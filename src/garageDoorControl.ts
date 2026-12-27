@@ -241,7 +241,7 @@ export class GarageDoorControl extends EventEmitter<Events> {
 
       // check if door is moving in the oppesite diretion
       if (this.positionState !== PositionState.STOPPED) {
-        if (newPositionState !== this.positionState ) {
+        if (newPositionState !== this.positionState && this.config.pinSwitchStopPuls) {
           this.log.info('Door is moving alread. Stopping Door');                
           this.triggerDoorOperation(newPositionState);
 

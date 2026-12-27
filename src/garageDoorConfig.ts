@@ -4,6 +4,7 @@ export interface GarageDoorConfig {
     pinSwitchOpenPulsDuration: number;
     pinSwitchClose: number;
     pinSwitchClosePulsDuration: number;
+    pinSwitchStopPuls: boolean;
     pinSwitchConsecutiveCallDelay: number; 
     pinSensorOpen: number | undefined;
     pinSensorOpenActiveOpen: boolean;

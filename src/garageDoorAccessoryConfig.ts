@@ -12,6 +12,7 @@ export class GarageDoorAccessoryConfig implements GarageDoorConfig {
   pinSwitchOpenPulsDuration: number;
   pinSwitchClose: number;
   pinSwitchClosePulsDuration: number;
+  pinSwitchStopPuls: boolean;
   pinSwitchConsecutiveCallDelay: number;
   pinSensorOpen: number | undefined = undefined;
   pinSensorOpenActiveOpen: boolean;
@@ -35,7 +36,9 @@ export class GarageDoorAccessoryConfig implements GarageDoorConfig {
     this.pinSwitchClose = config.pinSwitchClose ? config.pinSwitchClose as number : this.pinSwitchOpen;
     this.pinSwitchClosePulsDuration = config.pinSwitchClosePulsDuration ? 
       config.pinSwitchClosePulsDuration as number : this.pinSwitchOpenPulsDuration;
-    this.pinSwitchConsecutiveCallDelay = config.pinSwitchConsecutiveCallDelay ? config.pinSwitchConsecutiveCallDelay as number : 1000;
+    this.pinSwitchStopPuls = typeof config.pinSwitchStopPuls === 'boolean' ? config.pinSwitchStopPuls : true;
+    this.pinSwitchConsecutiveCallDelay = typeof config.pinSwitchConsecutiveCallDelay === 'number' ?
+      config.pinSwitchConsecutiveCallDelay : 1000;
     this.pinSensorOpen = config.pinSensorOpen as number;
     this.pinSensorOpenActiveOpen = config.pinSensorOpenActiveOpen ? config.pinSensorOpenActiveOpen as boolean : false;
     this.pinSensorClose = config.pinSensorClose as number;

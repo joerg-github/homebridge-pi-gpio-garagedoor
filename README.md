@@ -50,7 +50,8 @@ Fields:
 |`pinSwitchClose` | | If set a seperate pin used to trigger the closing of the door. If not set the same pin as for opening is used |
 |`pinSwitchCloseActiveLow` | false | Only effective if `pinSwitchClose`is set. See `pinSwitchOpenActiveLow`for meaning |
 |`pinSwitchClosePulsDuration` | 200 | Only effective if `pinSwitchClose`is set. See `pinSwitchOpenPulsDuration`for meaning |
-|`pinSwitchConsecutiveCallDelay` | 1000 | Delay in milliseconds between consecutive open/close trigger.
+|`pinSwitchStopPuls` | true | Only used if the direction is changed while the door is moving. true: a first puls stops the door, a second one starts it in the other direction. false: only one puls is sent, for doors which change the direction on their own.
+|`pinSwitchConsecutiveCallDelay` | 1000 | Delay in milliseconds between the stop puls and the next puls. Only effective if `pinSwitchStopPuls` is true.
 |`pinSensorClose` | | Pin to connect to door-is-closed sensor.
 |`pinSensorCloseActiveOpen` | false | True: Door is closed is detected when sensor is open.
 |`pinSensorOpen` | | Pin to connect to door-is-open sensor.

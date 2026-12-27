@@ -5,6 +5,7 @@
     "pinSwitchOpenPulsDuration": 200,
     "pinSwitchClose": 2,
     "pinSwitchClosePulsDuration": 200,
+    "pinSwitchStopPuls": true,
     "pinSwitchConsecutiveCallDelay": 1000,
     "pinSensorOpen": 2,
     "pinSensorOpenActiveOpen": false,

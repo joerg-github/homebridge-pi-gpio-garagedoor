@@ -34,6 +34,20 @@
           "functionBody": "return model.pinSwitchClose ? true : false;"
         }
       },
+      "pinSwitchStopPuls": {
+        "title": "Send a stop puls before changing the direction of a moving door",
+        "type": "boolean",
+        "default": true
+      },
+      "pinSwitchConsecutiveCallDelay": {
+        "title": "Delay after the stop puls [ms]",
+        "type": "number",
+        "placeholder": 1000,
+        "minimum": 0,
+        "condition": {
+          "functionBody": "return model.pinSwitchStopPuls !== false;"
+        }
+      },
       "pinSensorOpen": {
         "title": "Pin Number",
         "type": "number"
@@ -105,7 +119,9 @@
               ]
             }
           ]
-        }
+        },
+        "pinSwitchStopPuls",
+        "pinSwitchConsecutiveCallDelay"
       ]
     },
     {
